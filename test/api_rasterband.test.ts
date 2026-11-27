@@ -731,6 +731,13 @@ describe('gdal.RasterBand', () => {
           this.timeout(120000)
           // These tests require at least 16GB of memory to be reliable
           const size = 66000
+          // Reading half of a 66000x66000 raster allocates a buffer of more than
+          // 4GB, and the tests share the machine with the three other files of
+          // `mocha --parallel --jobs 4`.  A runner that is short of memory or
+          // slow to fault in the pages of a buffer that size takes longer than the
+          // timeout of the whole file; a retry tells that apart from a read which
+          // is actually wrong, which fails again immediately.
+          this.retries(2)
           it('when returning a new TypedArray', () => {
             const ds = gdal.open(`${__dirname}/data/huge-sparse.tiff`)
             const band = ds.bands.get(1)
