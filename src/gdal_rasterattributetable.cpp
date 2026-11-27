@@ -617,9 +617,13 @@ static Napi::Value clone(const Napi::CallbackInfo &info) {
   return RasterAttributeTable::New(copy);
 }
 
+namespace {
+
 Napi::Value toString(const Napi::CallbackInfo &info) {
   return Napi::String::New(node_gdal::napi_env(), "RasterAttributeTable");
 }
+
+} // namespace
 
 void RasterAttributeTable::Initialize(Napi::Object target) {
   Napi::Env env = target.Env();

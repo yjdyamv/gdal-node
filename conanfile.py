@@ -46,6 +46,13 @@ class GdalAsyncDependencies(ConanFile):
         # (https://github.com/OSGeo/PROJ/issues/4215).  It compiles from source
         # in the Debug builds - conan-center only publishes Release binaries -
         # so any Linux image with a recent compiler trips over it.  Fixed
-        # upstream in 9.5.0; GDAL only requires PROJ >= 6.3, and the CCI recipe
-        # carries this version.
-        self.requires("proj/9.7.0", override=True)
+        # upstream in 9.5.0; GDAL only requires PROJ >= 6.3.
+        #
+        # 9.5.0 and not the newest: the addon ships the proj.db of deps/ as its
+        # PROJ data (lib/gdal.js points gdal.setPROJSearchPath at it), and PROJ
+        # refuses a database whose DATABASE.LAYOUT.VERSION.MINOR is older than
+        # the one it was built with.  That proj.db is layout 1.4, which is what
+        # 9.5.0 requires; 9.6.0 wants 1.5 and 9.7.0 wants 1.6, and both fail at
+        # runtime with "It comes from another PROJ installation".  Bumping this
+        # line past 9.5.0 means regenerating deps/libproj/proj/data/proj.db too.
+        self.requires("proj/9.5.0", override=True)

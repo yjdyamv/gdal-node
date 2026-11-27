@@ -103,6 +103,8 @@ void Transformer::dispose() {
   }
 }
 
+namespace {
+
 Napi::Value toString(const Napi::CallbackInfo &info) {
   return Napi::String::New(node_gdal::napi_env(), "Transformer");
 }
@@ -237,6 +239,8 @@ Napi::Value transformPoints(const Napi::CallbackInfo &info) {
   }
   return result;
 }
+
+} // namespace
 
 void Transformer::Initialize(Napi::Object target) {
   Napi::Env env = target.Env();
