@@ -74,7 +74,12 @@ jobs:
     # that a container would add.  Building on the runner means the regular
     # Ninja build, ccache and the compilation database are all exercised with
     # the sanitizer too, and there is no image to build on every run
-    runs-on: ubuntu-latest
+    # Pinned and not ubuntu-latest so that the compiler of the image stays the
+    # one conan/profiles/linux names: Conan labels the packages with the version
+    # of the profile, but builds them with whatever /usr/bin/c++ the image
+    # ships, and 26.04 defaults to gcc 15.  Keep this in sync with the profile,
+    # next to test-dev.yml, which pins ubuntu-24.04 for the same reason
+    runs-on: ubuntu-24.04
 
     timeout-minutes: 90
 

@@ -39,3 +39,13 @@ class GdalAsyncDependencies(ConanFile):
         # the configuration there and not here: the option names of the recipe
         # of conan-center change between its revisions.
         self.requires("gdal/3.13.0")
+        # Transitive, and overridden here rather than in the fork because the
+        # fork tracks conan-center, which pins proj/9.3.1: that one uses
+        # uint8_t in src/apps/cct.cpp and src/apps/cs2cs.cpp without including
+        # <cstdint>, which gcc 15 no longer accepts
+        # (https://github.com/OSGeo/PROJ/issues/4215).  It compiles from source
+        # in the Debug builds - conan-center only publishes Release binaries -
+        # so any Linux image with a recent compiler trips over it.  Fixed
+        # upstream in 9.5.0; GDAL only requires PROJ >= 6.3, and the CCI recipe
+        # carries this version.
+        self.requires("proj/9.7.0", override=True)
